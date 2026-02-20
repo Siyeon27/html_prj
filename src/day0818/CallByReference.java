@@ -1,0 +1,27 @@
+package day0818;
+
+/**
+ * 값 전달, method 매개변수가 참조형 데이터형을 선언하면 주소는 유일하기 때문에 그대로 전달된다
+ */
+public class CallByReference {
+	int i;
+	int j;
+	
+	public void swap(CallByReference cbr) {
+		int temp = 0;
+		temp = cbr.i;
+		cbr.i = cbr.j;
+		cbr.j = temp;
+		
+		System.out.println("swap method 안 i" + i + ", j = " + j);
+	}
+	public static void main(String[] args) {
+		CallByReference cbr = new CallByReference();
+		System.out.println(cbr);
+		
+		cbr.i = 2025;
+		cbr.j = 8;
+		
+		System.out.println("swap method 호출 전 i = " + cbr.i  + ", j = " + cbr.j);
+	}
+}

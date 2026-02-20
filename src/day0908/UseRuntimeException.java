@@ -1,0 +1,52 @@
+package day0908;
+
+/**
+ * 개발자가 예외처리(try~catch~finally )를 하지 않아도 코드상에 에러가 발생하지 않는 예외.<br>
+ *  main method에 arguments로 숫자 두개를 받아서 두 수를 나눈 결과를 저장하고
+ *   출력하는 일. 
+ */
+public class UseRuntimeException {
+
+	public static void main(String[] args) {
+		
+		try {
+		 int num=Integer.parseInt(args[0]); //ArrayIndexOutOfBoundsException, NumberFormatException
+		 int num2=Integer.parseInt(args[1]); //ArrayIndexOutOfBoundsException, NumberFormatException
+		 int result=0;
+		 
+		 result = num / num2;//ArithmeticException 
+		 
+		 System.out.println(num+" / "+ num2+" = "+ result);
+		
+		 
+		}catch( ArrayIndexOutOfBoundsException aioobe) {
+			System.out.println("사용법) java UseRuntimeException 값 값");
+			
+			System.err.println("간단한 예외 메시지 : " + aioobe.getMessage());
+			System.err.println("예외처리 객체와 간단한 예외 메시지 : " + aioobe);//toString()
+			aioobe.printStackTrace();
+			
+		}catch(ArithmeticException ae) {
+			System.out.println("0으로는 나눌 수 없습니다.");
+			
+			System.err.println("간단한 예외 메시지 : " + ae.getMessage());
+			System.err.println("예외처리 객체와 간단한 예외 메시지 : " + ae);//toString()
+			ae.printStackTrace();
+			
+		}catch(NumberFormatException nfe) {
+			System.out.println("사용예) 값은 숫자형태만 입력할 수 있습니다.");
+			
+			System.err.println("간단한 예외 메시지 : " + nfe.getMessage());
+			System.err.println("예외처리 객체와 간단한 예외 메시지 : " + nfe);//toString()
+			nfe.printStackTrace();
+		}catch( Exception e ) {
+			System.out.println("개발자가 예측하지 못한 예외가 발생했을 때 사용자에게 제공할 메시지");
+			e.printStackTrace();
+		}finally {
+			System.out.println("예외가 발생하든 정상적으로 동작하든 사용자에게 반드시 제공할 코드");
+			System.out.println("감사합니다.");
+		}//end catch
+		
+	}//main
+
+}//class
