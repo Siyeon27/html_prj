@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+#wrap{  margin: 0px auto; width: 1200px; min-height: 1000px; }	
+#header{ height: 150px;	 }	
+#container{ min-height: 700px;	 }	
+#footer{ height: 150px;}
+</style>
+<script type="text/javascript">
+
+//지역변수
+//1. 선언) var 변수명; //데이터형을 알 수 없음
+var name2;
+
+//alert("값 할당 전: " + typeof(name2));
+//2. 값 할당) 변수명="값" //할당되는 값에 따라 데이터형이 결정됨
+name2="민병조";
+//alert("값 할당 후: " + typeof(name2));
+//name2=25;
+//alert("값 할당 후: " + typeof(name2));
+//name2=true;
+//alert("값 할당 후: " + typeof(name2));
+
+//3. 값 사용)
+document.write(name2 + "<br>");
+
+
+//전역변수
+//1. 선언) 변수명=값;
+age=20
+//2. 사용) 
+document.write(age);
+
+function useVariable(){
+	document.write("지역변수: " + name2 + "<br />")
+	document.write("전역변수 " + age + "<br />")
+}
+
+function useVariable2(){
+	var addr="경기도 의정부시 민락동"; //지역변수
+	addr2="서울시 역삼동"; //전역변수
+	alert("지역변수: " + addr )
+	alert("전역변수 " + addr2)
+}
+
+function useVariable3(){
+	//alert("지역변수: " + addr)
+	alert("전역변수 " + addr2)
+}
+</script>
+
+</head>
+<body>
+<div id="wrap">
+	<div id="header">header 1200(w) x 150(h)
+			사이트로고, 주력서비스, navigation bar
+	 </div>
+	<div id="container">
+	<div>
+	
+	<input type="button" value="변수의 사용" class="btn btn-outline-success" onclick="useVariable()" /> <br />
+	<input type="button" value="변수의 사용2" class="btn btn-outline-success" onclick="useVariable2()" /><br />
+	<input type="button" value="변수의 사용3" class="btn btn-outline-success" onclick="useVariable3()" /><br />
+	
+	</div>
+	</div>
+	<div id="footer">footer 1200(w) x 150(h)</div>
+</div>
+</body>
+</html>

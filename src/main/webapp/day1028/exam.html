@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>로그인폼</title>
+</head>
+<body>
+<form method="get" enctype="application/x-www-form-urlencoded">
+<fieldset>
+<legend>입력 폼</legend>
+
+<table>
+<tr>
+	<td><font color="red">*</font>아이디</td>
+	<td><input type="text" id="id" name="id" readonly="readonly" /></td>
+	<td><input type="button" value="ID 중복확인" /></td>
+</tr>
+
+<tr>
+	<td><font color="red">*</font>비밀번호</td>
+	<td><input type="password" id="pass" name="pass" /></td>
+	<td>비밀번호 확인    <input type="password" id="pass_check" name="pass_check" /></td>
+	<td><font size="1">*6~12자의 영문, 숫자, 특수문자 3가지를 조합하여 입력</font>
+</tr>
+
+<tr>
+	<td><font color="red">*</font>이름</td>
+	<td><input type="text" id="name" name="name" /></td>
+	<td></td>
+</tr>
+
+<tr>
+	<td><font color="red">*</font>생일</td>
+	<td><input type="date" value="2025-10-28" /></td>
+	<td></td>
+</tr>
+
+<tr>
+	<td>연락처</td>
+	<td><input type="text" id="tel" name="tel" /></td>
+	<td></td>
+</tr>
+
+<tr>
+	<td><font color="red">*</font>휴대폰</td>
+	<td><input type="text" id="phone" name="phone" /></td>
+	<td><input type="checkbox" name="call_phone" value="수신" /> 수신</td>
+</tr>
+
+<tr>
+	<td><font color="red">*</font>이메일</td>
+	<td><input type="text" id="email_id" name="email_id" /></td>
+	<td>@ <input type="text" name="email_domain" id="email_domain" list="email_domains" />
+	<input type="checkbox" name="call_mail" value="수신" /> 수신
+	</td>
+</tr>
+
+<tr>
+	<td>성별</td>
+	<td><input type="radio" name="gender" value="남자" />남자
+		<input type="radio" name="gender" value="여자" />여자
+	</td>
+</tr>
+
+<tr>
+	<td>소재지</td>
+	<td>
+	<select name="where" >
+		<option value="N/A">선택해주세요</option>
+		<option value="gangwon">강원</option>
+		<option value="gyeogngi">경기</option>
+		<option value="gyeongnam">경남</option>
+		<option value="gyeongbuk">경북</option>
+		<option value="gwangju">광주</option>
+		<option value="daegu">대구</option>
+		<option value="daejeon">대전</option>
+		<option value="busan">부산</option>
+		<option value="seoul">서울</option>
+		<option value="ulsan">울산</option>
+		<option value="incheon">인천</option>
+		<option value="jeonnam">전남</option>
+		<option value="jeonbuk">전북</option>
+		<option value="jeju">제주</option>
+		<option value="chungnam">충남</option>
+		<option value="chungbuk">충북</option>
+		<option value="oversea">해외</option>
+	</select>
+	</td>
+</tr>		
+
+<tr>
+	<td><font color="red">*</font>우편번호</td>
+	<td><input type="text" id="zipcode" name="zipcode" readonly="readonly" /></td>
+	<td><input type="button" value="우편번호 검색" /></td>
+</tr>
+
+<tr>
+	<td rowspan="2"><font color="red">*</font>주소</td>
+	<td><input type="text" id="addr" name="addr" readonly="readonly" /></td>
+</tr>
+
+<tr>
+	<td><input type="text" id="addrdetail" name="addrdetail" /></td>
+</tr>
+
+</table>
+</fieldset>
+
+<input type="button" style="width:150px; height:30px; background-color:#04274B; color:#F4F3F8; border: none;"
+ value="확인" />
+<input type="button" style="width:150px; height:30px; background-color:#87898A; color:#F4F3F8; border: none; "
+ value="취소" />
+
+</form>
+
+<datalist id="email_domains">
+	<option value="선택해주세요" selected="selected"/>
+	<option value="naver.com" />
+	<option value="daum,net" />
+	<option value="gmail.com" />
+	<option value="hanmail.com" />
+	<option value="nate.com" />
+	<option value="korea.com" />
+</datalist>
+</body>
+</html>

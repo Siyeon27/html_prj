@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+#wrap{  margin: 0px auto; width: 1200px; min-height: 1000px; }	
+#header{ height: 150px;	 }	
+#container{ min-height: 700px;	 }	
+#footer{ height: 150px;}
+</style>
+<script type="text/javascript">
+	alert("경고창 출력: 코드의 실행을 멈춤!")
+	//HTML body에 출력
+	window.document.write("HTML body에 출력");
+	//console 출력
+	console.log("콘솔 출력");
+	function output(){
+	alert("경고창 출력: 코드의 실행을 멈춤!")
+	window.document.write("기존의 디자인 다 버리고 출력할 때");
+	console.log("콘솔 출력2222	");
+		
+	}
+</script>
+
+</head>
+<body>
+<div id="wrap">
+	<div id="header">header 1200(w) x 150(h)
+			사이트로고, 주력서비스, navigation bar
+	 </div>
+	<div id="container">
+	<div>
+	<input type="button" value="클릭해보세요" class="btn btn-primary btn-sm"
+	onclick="output()">
+	</div>
+	</div>
+	<div id="footer">footer 1200(w) x 150(h)</div>
+</div>
+</body>
+</html>

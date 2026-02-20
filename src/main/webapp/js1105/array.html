@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+
+</style>
+<script type="text/javascript">
+//1. 배열 생성
+//빈 배열
+var arr = new Array();
+//초기화된 배열
+var arr2 = [2025,"안녕", 2025.11, false];
+
+//2. 값 추가
+arr[0] = "배열";
+arr[1] = "가변길이형";
+arr[2] = "모든 값을 추가할 수 있음";
+
+//3. 값 얻기
+document.write(`${arr[0]} </br>`);
+
+//4. 일괄 처리
+for(var i = 0; i < arr.length; i++){
+	document.write(`${i}번째 방 ${arr[i]} </br>`);	
+}
+document.write("<ul>")
+for(var i = 0; i < arr.length; i++){
+	document.write(`${i}번째 방 ${arr[i]} </br>`);	
+}
+document.write("</ul>")
+
+//alert(arr + " / " + arr2)
+
+//arr 배열 가장 마지막 방 뒤에 값 추가
+arr.push("오늘은 수요일"); //arr[3] = "오늘은 수요일";
+arr.push("내일은 목요일"); //arr[4] = "내일은 목요일";
+arr.push(...arr2);
+
+document.write("<ul>")
+for(var i = 0; i < arr.length; i++){
+	document.write(`${i}번째 방 ${arr[i]} </br>`);	
+}
+document.write("</ul>")
+
+//배열 방의 검색
+var ind = arr.indexOf(2025)
+document.write(`2025는 ${ind} 번째 방에 존재 <br>`)
+
+var ind = arr.indexOf("안녕")
+document.write(`안녕 ${ind} 번째 방에 존재 <br>`)
+
+var ind = arr.indexOf("잘가")
+document.write(`잘가는 ${ind} 번째 방에 존재 <br>`)
+
+arr.splice(2, 3);
+
+document.write("<ul>")
+for(var i = 0; i < arr.length; i++){
+	document.write(`${i}번째 방 ${arr[i]} </br>`);	
+}
+document.write("</ul>")
+
+
+</script>
+
+</head>
+<body>
+
+</body>
+</html>

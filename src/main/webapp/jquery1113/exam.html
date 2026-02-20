@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+#wrap{  margin: 0px auto; width: 1200px; min-height: 1000px; }	
+#header{ height: 150px;	 }	
+#container{ min-height: 700px;	 }	
+#footer{ height: 150px;}
+
+#star{ color: red; }
+#buttons{ width:700px; text-align: center; }
+#chkBtn{ width:150px; height:30px; color:#F4F3F8; border: none; }
+</style>
+<!-- jQuery CDN 시작 -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script type="text/javascript">
+$(function(){
+	$("#idChk").click(chkId);
+});//ready
+
+function chkId(){
+	
+}
+
+</script>
+
+</head>
+<body>
+<div id="wrap">
+	<div id="header">header 1200(w) x 150(h)
+			사이트로고, 주력서비스, navigation bar
+	 </div>
+	<div id="container">
+	<div>
+		<form method="get">
+		<table>
+		<tr>
+			<td><label id="star">*</label>아이디</td>
+			<td><input type="text" id="id" name="id" readonly="readonly" /></td>
+			<td><input type="button" value="ID 중복확인" class="btn btn-outline-dark btn-sm" id="idChk" /></td>
+		</tr>
+		
+		<tr>
+			<td><label id="star">*</label>비밀번호</td>
+			<td><input type="password" id="pass" name="pass" /></td>
+			<td>비밀번호 확인    <input type="password" id="pass_check" name="pass_check" /></td>
+			<td><font size="1">*6~12자의 영문, 숫자, 특수문자 3가지를 조합하여 입력</font>
+		</tr>
+		
+		<tr>
+			<td><label id="star">*</label>이름</td>
+			<td><input type="text" id="name" name="name" /></td>
+			<td></td>
+		</tr>
+		
+		<tr>
+			<td>생일</td>
+			<td><input type="date" value="2025-10-28" /></td>
+			<td></td>
+		</tr>
+		
+		<tr>
+			<td>연락처</td>
+			<td><input type="text" id="tel" name="tel" /></td>
+			<td></td>
+		</tr>
+		
+		<tr>
+			<td><label id="star">*</label>휴대폰</td>
+			<td><input type="text" id="phone" name="phone" /></td>
+			<td><input type="checkbox" name="call_phone" value="수신" /> 수신</td>
+		</tr>
+		
+		<tr>
+			<td><label id="star">*</label>이메일</td>
+			<td><input type="text" id="email_id" name="email_id" /></td>
+			<td>@ <input type="text" name="email_domain" id="email_domain" list="email_domains" />
+			<input type="checkbox" name="call_mail" value="수신" /> 수신
+			</td>
+		</tr>
+		
+		<tr>
+			<td><label id="star">*</label>성별</td>
+			<td><input type="radio" name="gender" value="남자" />남자
+				<input type="radio" name="gender" value="여자" />여자
+			</td>
+		</tr>
+		
+		<tr>
+			<td>소재지</td>
+			<td>
+			<select name="where" >
+				<option value="N/A">선택해주세요</option>
+				<option value="gangwon">강원</option>
+				<option value="gyeogngi">경기</option>
+				<option value="gyeongnam">경남</option>
+				<option value="gyeongbuk">경북</option>
+				<option value="gwangju">광주</option>
+				<option value="daegu">대구</option>
+				<option value="daejeon">대전</option>
+				<option value="busan">부산</option>
+				<option value="seoul">서울</option>
+				<option value="ulsan">울산</option>
+				<option value="incheon">인천</option>
+				<option value="jeonnam">전남</option>
+				<option value="jeonbuk">전북</option>
+				<option value="jeju">제주</option>
+				<option value="chungnam">충남</option>
+				<option value="chungbuk">충북</option>
+				<option value="oversea">해외</option>
+			</select>
+			</td>
+		</tr>		
+		
+		<tr>
+			<td><label id="star">*</label>우편번호</td>
+			<td><input type="text" id="zipcode" name="zipcode" readonly="readonly" /></td>
+			<td><input type="button" value="우편번호 검색" class="btn btn-outline-dark btn-sm" /></td>
+		</tr>
+		
+		<tr>
+			<td rowspan="2"><label id="star">*</label>주소</td>
+			<td><input type="text" id="addr" name="addr" readonly="readonly" /></td>
+		</tr>
+		
+		<tr>
+			<td><input type="text" id="addrdetail" name="addrdetail" /></td>
+		</tr>
+		
+		</table>
+		
+		<div id="buttons">
+		<input type="button" id="chkBtn" style="background-color:#04274B;"
+		 value="확인" />
+		<input type="button" id="chkBtn"  style="background-color:#87898A;"
+		 value="취소" />
+		</div>
+		
+		</form>
+		
+		<datalist id="email_domains">
+			<option value="선택해주세요" selected="selected"/>
+			<option value="naver.com" />
+			<option value="daum,net" />
+			<option value="gmail.com" />
+			<option value="hanmail.com" />
+			<option value="nate.com" />
+			<option value="korea.com" />
+		</datalist>
+	</div>
+	</div>
+	<div id="footer">footer 1200(w) x 150(h)</div>
+</div>
+</body>
+</html>

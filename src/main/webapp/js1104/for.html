@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+.sumResult { font-weight: bold; font-size: 20px; text-decoration: underline; font-style: italic; }
+img{ border-radius: 100px; }
+</style>
+<script type="text/javascript">
+	for(var i = 1; i<7; i++){
+		document.write("<h" + i + "> 안녕하세요? </h" + i + ">");
+	}
+	
+	let sum = 0;
+	
+	for(var i = 1; i < 101; i++){
+		sum += i;
+	}
+	
+	document.write("<span class='sumResult'>" + sum + "</span>");
+	//테이블 만들고 구구단 2단을 찍기
+	/* document.write("<table class='table table-hover'>"
+			 + "<thead><tr><td>2단</td><tr></thead>");
+		document.write("<tbody>");
+	for(var i = 1; i < 10; i++){
+		document.write("<tr>");
+		document.write("<td>");
+		document.write("2 x " + i + " = " + (2*i));
+		document.write("</td>");
+		document.write("</tr>");
+	}
+		document.write("</tbody>");
+	document.write("</table>"); */
+	
+	document.write("<br />");
+	for(var i = 1; i < 5; i++){
+		for(var j = 1; j < (i + 1); j++){
+			document.write("<img src='../common/images/test_img.png'>");
+		}
+			document.write("<br />");
+	}
+	
+	
+	document.write("<table class='table table-primary table-striped'>");
+	for(var i = 1; i < 10; i++){
+		document.write("<thead><tr><td>" + i + "단</td><tr></thead>")
+		document.write("<tbody>");
+		for(var j = 1; j < 10; j++){
+			document.write("<tr>");
+			document.write("<td>");
+			document.write(i + " x " + j + " = " + (i*j));
+			document.write("</td>");
+			document.write("</tr>");
+		}
+		document.write("<tr><td> </td></tr>")
+	}
+		document.write("</tbody>");
+	document.write("</table>");
+</script>
+
+</head>
+<body>
+</body>
+</html>

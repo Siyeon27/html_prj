@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+#wrap{  margin: 0px auto; width: 1200px; min-height: 1000px; }	
+#header{ height: 150px;	 }	
+#container{ min-height: 700px;	 }	
+#footer{ height: 150px;}
+
+#output { width: 800px; height: 350px; border: 1px solid #333; }
+</style>
+<script type="text/javascript">
+function input(){
+	var obj = document.form;
+	var output = "";
+	
+	document.getElementById("output").style.color = "#000000";
+	
+	var resLength = (obj.resFirst.value.trim() + obj.resSecond.value.trim()).length;
+	
+	if(resLength != 13){
+		output = "주민번호의 자릿수를 확인해주세요"
+		document.getElementById("output").style.color = "#FF0000";
+		document.getElementById("output").innerHTML = output;
+		
+		return;
+	}
+	
+	output += `${obj.name.value} 님 <br/>`;
+	var year = "";
+	
+	if(obj.resSecond.value.startsWith(3) || obj.resSecond.value.startsWith(4)){
+		year = `20${obj.resFirst.value.substring(0,2)}`;
+		
+		output += `생년월일: ${year}-${obj.resFirst.value.substring(2,4)}-${obj.resFirst.value.substring(4,6)} <br/>`;
+	} else{
+		year = `19${obj.resFirst.value.substring(0,2)}`;
+		
+		output += `생년월일: ${year}-${obj.resFirst.value.substring(2,4)}-${obj.resFirst.value.substring(4,6)} <br/>`;
+	}
+	
+	if(obj.resSecond.value.substring(0,1) % 2 == 0){
+		output += `성별: 여 <br/>`;
+	} else{
+		output += `성별: 남 <br/>`;
+	}
+	
+	output += `나이: ${2025 - parseInt(year) + 1} <br/>`;
+	
+	output += `띠: <img src="images/`;
+	
+	var zodiacFlag = parseInt(year) % 12;
+	
+	switch(zodiacFlag){
+	case 0 : output += `monkey`; break;
+	case 1: output += `rooster`; break;
+	case 2: output += `dog`; break;
+	case 3: output += `pig`; break;
+	case 4: output += `rat`; break;
+	case 5: output += `ox`; break;
+	case 6: output += `tiger`; break;
+	case 7: output += `rabbit`; break;
+	case 8: output += `dragon`; break;
+	case 9: output += `snake`; break;
+	case 10: output += `horse`; break;
+	default: output += `sheep`;
+	
+	}
+	
+	output += `.png" />`;
+	
+	document.getElementById("output").innerHTML = output;
+}
+</script>
+
+</head>
+<body>
+<div id="wrap">
+	<div id="header">header 1200(w) x 150(h)
+			사이트로고, 주력서비스, navigation bar
+	 </div>
+	<div id="container">
+	<div>
+		<form name="form">
+			<table>
+				<tbody>
+					<tr>
+						<td>이름</td>
+						<td><input type="text" name="name" /></td>
+					</tr>
+					<tr>
+						<td>주민번호</td>
+						<td><input type="text" name="resFirst" /> - <input type="password" name="resSecond" /></td>
+					</tr>
+					<tr>
+						<td></td>
+						<td><input type="button" value="입력" onclick="input()" /></td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+		<br/>
+		<div id="output" >
+		</div>
+	</div>
+	</div>
+	<div id="footer">footer 1200(w) x 150(h)</div>
+</div>
+</body>
+</html>

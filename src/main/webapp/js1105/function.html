@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="shortcut icon" href="http://192.168.10.92/html_prj/common/images/favicon.ico">
+
+<!-- bootstrap CDN 시작 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- bootstrap CDN 끝 -->
+<style type="text/css">
+
+</style>
+<script type="text/javascript">
+//사용자 정의 함수
+//기명함수
+function weekmsg(){
+	var msg="오늘은 수요일";
+	alert(msg)
+}
+
+//호출
+weekmsg();
+
+//매개 변수는 전역변수 형식으로만 사용 가능
+function msg2(name){
+	return `${name}님 안녕하세요?`;
+}
+
+var msg = msg2("민병조");
+document.write(msg);
+
+//무기명함수
+//JavaScript의 함수는 first class function이어서 함수가 값으로 취급됨
+// 따라서 변수에 할당 가능, 매개 변수로도 할당 가능
+var msg3 = function(){
+	var today = "2025-11-05";
+	alert(`오늘은 ${today} 입니다.`);
+}
+msg3(); //()를 붙이면 함수가 작동함
+
+function useFunc(func){
+	func(); //매개 변수로 함수명을 받아서 해당 함수를 호출할 수 있다
+}
+
+useFunc(msg3); //무기명함수
+useFunc(weekmsg); //기명함수
+
+//alert(msg); //first class function: 함수의 내용이 그대로 전달됨
+
+
+</script>
+
+</head>
+<body>
+
+</body>
+</html>
